@@ -40,7 +40,7 @@ const PRODUCTS = [
   {
     id: "slg-ww-72",
     category: "wet_wipes",
-    image: "assets/prod-wet-wipes.jpg",
+    image: "assets/products/antibacterial-72.webp",
     packInfo: { uz: "24 pachka × 72 dona", ru: "24 пачки × 72 шт", en: "24 packs × 72 pcs" },
     moq: 5,
     price: 185000,
@@ -60,7 +60,7 @@ const PRODUCTS = [
   {
     id: "slg-ww-baby",
     category: "wet_wipes",
-    image: "assets/prod-wet-wipes.jpg",
+    image: "assets/products/infante-120.webp",
     packInfo: { uz: "18 pachka × 120 dona", ru: "18 пачек × 120 шт", en: "18 packs × 120 pcs" },
     moq: 5,
     price: 210000,
@@ -80,7 +80,7 @@ const PRODUCTS = [
   {
     id: "slg-ww-mini",
     category: "pocket",
-    image: "assets/prod-wet-wipes.jpg",
+    image: "assets/products/p7.png",
     packInfo: { uz: "60 pachka × 15 dona", ru: "60 пачек × 15 шт", en: "60 packs × 15 pcs" },
     moq: 10,
     price: 145000,
@@ -100,7 +100,7 @@ const PRODUCTS = [
   {
     id: "slg-tn-100",
     category: "table_napkins",
-    image: "assets/prod-napkins.jpg",
+    image: "assets/products/p6.png",
     packInfo: { uz: "40 pachka × 100 dona", ru: "40 пачек × 100 шт", en: "40 packs × 100 pcs" },
     moq: 10,
     price: 160000,
@@ -120,7 +120,7 @@ const PRODUCTS = [
   {
     id: "slg-tn-prem",
     category: "table_napkins",
-    image: "assets/prod-napkins.jpg",
+    image: "assets/products/table-collection.png",
     packInfo: { uz: "24 pachka × 200 dona", ru: "24 пачки × 200 шт", en: "24 packs × 200 pcs" },
     moq: 5,
     price: 240000,
@@ -140,7 +140,7 @@ const PRODUCTS = [
   {
     id: "slg-fc-150",
     category: "facial",
-    image: "assets/prod-napkins.jpg",
+    image: "assets/products/facial-box.png",
     packInfo: { uz: "20 quti × 150 dona", ru: "20 коробок × 150 шт", en: "20 boxes × 150 pcs" },
     moq: 5,
     price: 225000,
@@ -160,7 +160,7 @@ const PRODUCTS = [
   {
     id: "slg-hr-zfold",
     category: "horeca",
-    image: "assets/prod-napkins.jpg",
+    image: "assets/products/horeca-dispenser.png",
     packInfo: { uz: "20 pachka × 200 dona", ru: "20 пачек × 200 шт", en: "20 packs × 200 pcs" },
     moq: 5,
     price: 260000,
@@ -180,7 +180,7 @@ const PRODUCTS = [
   {
     id: "slg-hr-single",
     category: "horeca",
-    image: "assets/horeca-table.jpg",
+    image: "assets/products/individual-pack.png",
     packInfo: { uz: "1 korobka × 1000 dona", ru: "1 коробка × 1000 шт", en: "1 box × 1000 pcs" },
     moq: 5,
     price: 195000,
