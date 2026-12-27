@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunlight Group — B2B Optom Salfetkalar Portali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span data-i18n="topbar_info">O'zbekiston bo'ylab rasmiy B2B optom yetkazib berish | Zavod: Toshkent</span>
+      <span class="topbar-right" data-i18n="topbar_dealer">Diller xizmati: +998 (71) 200-45-00</span>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">SG</div>
+        <div>
+          <div class="brand-name">Sunlight Group</div>
+          <div class="brand-sub" data-i18n="brand_sub">B2B Optom Portal</div>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-input" type="search" data-i18n-ph="search_placeholder" placeholder="Mahsulot qidirish (vlajniy, stol salfetkasi, HoReCa...)" />
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button id="open-login-btn" type="button" class="btn btn-outline btn-sm" data-i18n="btn_login">Hamkor kirishi</button>
+        <button id="open-dealer-btn" type="button" class="btn btn-secondary btn-sm hide-mobile" data-i18n="btn_dealer_req">Diller chaqirish</button>
+        <button id="open-cart-btn" type="button" class="btn btn-primary btn-sm cart-trigger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="hide-mobile" data-i18n="btn_cart">Savat</span>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="subnav">
+      <div class="container subnav-inner">
+        <a href="#catalog" data-i18n="nav_catalog">Katalog</a>
+        <a href="#horeca" data-i18n="nav_horeca">Restoran &amp; Kafe (HoReCa)</a>
+        <a href="#how" data-i18n="nav_how">Qanday ulanish mumkin?</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Active Connected Partner Bar (visible after B2B login) -->
+  <div id="partner-bar" class="partner-bar hidden">
+    <div class="container partner-bar-inner">
+      <div class="partner-meta">
+        <span><strong data-i18n="partner_bar_connected">Ulangan hamkor:</strong> <span id="pb-name"></span></span>
+        <span class="divider">•</span>
+        <span><strong data-i18n="partner_bar_dealer">Mas'ul diller:</strong> <span id="pb-dealer"></span></span>
+        <span class="divider">•</span>
+        <span><strong data-i18n="partner_bar_visit">Keyingi tashrif:</strong> <span id="pb-visit"></span></span>
+      </div>
+      <button id="logout-btn" type="button" class="btn-link" data-i18n="partner_bar_logout">Chiqish</button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge" data-i18n="hero_badge">RASMIY ZAVOD PORTALI • FAQAT B2B HAMKORLAR UCHUN</span>
+        <h1 data-i18n="hero_title">Sunlight Group — do'kon va restoranlar uchun optom salfetkalar</h1>
+        <p class="hero-desc" data-i18n="hero_desc">Vlajniy va quruq salfetkalarni to'g'ridan-to'g'ri zavod narxida oling. Sunlight Group dilleri do'koningizga o'zi borib ulab beradi va har 1–2 oyda xabar olib turadi.</p>
+        <div class="hero-ctas">
+          <a href="#catalog" class="btn btn-primary" data-i18n="hero_cta_catalog">Katalogni ko'rish</a>
+          <a href="#horeca" class="btn btn-outline" data-i18n="hero_cta_horeca">Restoran brendingi</a>
+          <button id="hero-dealer-btn" type="button" class="btn btn-secondary" data-i18n="hero_cta_dealer">Ulanish uchun ariza</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-val" data-i18n="stat_1_val">100%</div>
+            <div class="stat-lbl" data-i18n="stat_1_lbl">Zavod sifati va sertifikat</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" data-i18n="stat_2_val">1–2 oy</div>
+            <div class="stat-lbl" data-i18n="stat_2_lbl">Diller tashrifi va nazorati</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" data-i18n="stat_3_val">24 soat</div>
+            <div class="stat-lbl" data-i18n="stat_3_lbl">Call-center aloqasi</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/hero-factory.jpg" alt="Sunlight Group Factory" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B Access Gate Banner (shown when logged out) -->
+  <section id="gate-banner" class="gate-section">
+    <div class="container">
+      <div class="gate-card">
+        <div class="gate-text">
+          <h2 data-i18n="gate_banner_title">Optom narxlar va buyurtma faqat ulangan hamkorlar uchun ochiq</h2>
+          <p data-i18n="gate_banner_desc">Sunlight Group dilleri sizning magazin yoki restoraningizga tashrif buyurib, shaxsiy Hamkor Kodini ulab beradi. Sinab ko'rish uchun demo koddan foydalanishingiz mumkin.</p>
+        </div>
+        <div class="gate-actions">
+          <button id="gate-login-btn" type="button" class="btn btn-primary" data-i18n="gate_btn_login">Hamkor kodi bilan kirish</button>
+          <button id="gate-dealer-btn" type="button" class="btn btn-outline" data-i18n="gate_btn_request">Diller chaqirish (Ulanish)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wholesale Catalog Section -->
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="catalog_title">Optom mahsulotlar katalogi</h2>
+          <p class="section-sub" data-i18n="catalog_sub">Minimal buyurtma (MOQ) korobka bo'yicha hisoblanadi</p>
+        </div>
+        <select id="sort-select" class="select-input" aria-label="Sort">
+          <option value="popular" data-i18n="sort_popular">Ommabop</option>
+          <option value="price-asc" data-i18n="sort_price_asc">Arzonroqdan</option>
+          <option value="price-desc" data-i18n="sort_price_desc">Qimmatroqdan</option>
+        </select>
+      </div>
+
+      <div id="category-tabs" class="category-tabs">
+        <button type="button" class="cat-tab active" data-cat="all" data-i18n="cat_all">Barchasi</button>
+        <button type="button" class="cat-tab" data-cat="wet_wipes" data-i18n="cat_wet_wipes">Vlajniy salfetkalar</button>
+        <button type="button" class="cat-tab" data-cat="table_napkins" data-i18n="cat_table_napkins">Stol salfetkalari</button>
+        <button type="button" class="cat-tab" data-cat="pocket" data-i18n="cat_pocket">Cho'ntak (Mini)</button>
+        <button type="button" class="cat-tab" data-cat="facial" data-i18n="cat_facial">Quti (Facial Box)</button>
+        <button type="button" class="cat-tab" data-cat="horeca" data-i18n="cat_horeca">HoReCa / Restoran</button>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- HoReCa Custom Branded Napkins Section -->
+  <section id="horeca" class="section section-alt">
+    <div class="container">
+      <div class="horeca-header">
+        <span class="horeca-badge" data-i18n="horeca_badge">RESTORAN VA KAFELAR UCHUN MAXSUS TAKLIF</span>
+        <h2 data-i18n="horeca_title">Stol ustidagi shtuchniy salfetkaga o'z brendingizni tushiring</h2>
+        <p data-i18n="horeca_desc">Mijozlaringiz har safar stolga o'tirganda restoraningiz nomi va logotipini ko'radi. Biz sizning brendingiz tushirilgan sifatli shtuchniy salfetkalarni zavod narxida tayyorlab beramiz.</p>
+      </div>
+
+      <div class="horeca-studio">
+        <form id="horeca-form" class="horeca-controls">
+          <div class="form-group">
+            <label for="hc-name" data-i18n="horeca_name_label">Restoran / Kafe nomi</label>
+            <input id="hc-name" type="text" value="Rayhon Milliy Taomlar" required />
+          </div>
+          <div class="form-group">
+            <label for="hc-slogan" data-i18n="horeca_slogan_label">Qo'shimcha matn (telefon, manzil yoki shior)</label>
+            <input id="hc-slogan" type="text" value="+998 71 200-00-00 • Toshkent" />
+          </div>
+          <div class="form-group">
+            <label for="hc-logo" data-i18n="horeca_logo_label">Logotip yuklash (PNG/JPG, ixtiyoriy)</label>
+            <input id="hc-logo" type="file" accept="image/*" class="file-input" />
+          </div>
+
+          <div class="color-row">
+            <div class="form-group">
+              <label data-i18n="horeca_pack_color">O'ram (qadoq) rangi</label>
+              <div class="swatches" id="pack-swatches">
+                <button type="button" class="swatch active" data-color="#ffffff" style="background:#ffffff" title="White"></button>
+                <button type="button" class="swatch" data-color="#18181b" style="background:#18181b" title="Matte Black"></button>
+                <button type="button" class="swatch" data-color="#d6bfa3" style="background:#d6bfa3" title="Kraft"></button>
+                <button type="button" class="swatch" data-color="#0f2942" style="background:#0f2942" title="Navy"></button>
+                <button type="button" class="swatch" data-color="#14532d" style="background:#14532d" title="Emerald"></button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="horeca_print_color">Bosma (shrift) rangi</label>
+              <div class="swatches" id="print-swatches">
+                <button type="button" class="swatch active" data-color="#0f2942" style="background:#0f2942" title="Navy"></button>
+                <button type="button" class="swatch" data-color="#b45309" style="background:#d97706" title="Gold"></button>
+                <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" title="White"></button>
+                <button type="button" class="swatch" data-color="#111827" style="background:#111827" title="Black"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="hc-qty" data-i18n="horeca_qty_label">Buyurtma hajmi (shtuchniy dona)</label>
+            <select id="hc-qty" class="select-input">
+              <option value="5 000 dona">5 000 dona (5 korobka)</option>
+              <option value="10 000 dona" selected>10 000 dona (10 korobka)</option>
+              <option value="25 000 dona">25 000 dona (25 korobka)</option>
+              <option value="50 000 dona">50 000 dona (50 korobka)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="hc-phone" data-i18n="f_phone">Telefon raqam</label>
+            <input id="hc-phone" type="tel" placeholder="+998 90 123-45-67" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="horeca_submit_btn">Brending zayavkasini yuborish</button>
+        </form>
+
+        <div class="horeca-preview-wrap">
+          <div class="preview-caption" data-i18n="horeca_preview_title">Jonli ko'rinish (Stol ustidagi namuna)</div>
+          <div class="table-stage">
+            <img src="assets/horeca-table.jpg" alt="Restaurant table" class="table-bg" />
+            <div id="napkin-mockup" class="napkin-packet">
+              <div class="napkin-seal"></div>
+              <div class="napkin-content">
+                <img id="mockup-logo" class="mockup-logo hidden" alt="Logo" />
+                <div id="mockup-name" class="mockup-name">Rayhon Milliy Taomlar</div>
+                <div id="mockup-slogan" class="mockup-slogan">+998 71 200-00-00 • Toshkent</div>
+              </div>
+              <div class="napkin-footer">SUNLIGHT GROUP • HYGIENE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how" class="section">
+    <div class="container">
+      <h2 class="section-title-center" data-i18n="how_title">Sunlight Group B2B tizimi qanday ishlaydi?</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">01</div>
+          <h3 data-i18n="how_1_title">1. Diller o'zi kelib ulaydi</h3>
+          <p data-i18n="how_1_desc">Ariza qoldirasiz — hududingizdagi Sunlight Group dilleri magazin yoki restoraningizga tashrif buyurib, shartnoma va B2B kirish kodini ulab beradi.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">02</div>
+          <h3 data-i18n="how_2_title">2. Saytdan optom zakaz</h3>
+          <p data-i18n="how_2_desc">Katalogdan kerakli salfetkalarni korobka bo'yicha belgilaysiz va zayavka yuborasiz. Call-center darhol qo'ng'iroq qilib zakazni tasdiqlaydi.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">03</div>
+          <h3 data-i18n="how_3_title">3. Har 1–2 oyda nazorat</h3>
+          <p data-i18n="how_3_desc">Dillerimiz har 1–2 oyda bir marta o'zi kelib qoldiqlar, sifat va yangi mahsulotlar bo'yicha xabar olib turadi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Sunlight Group Uzbekistan</strong>
+        <p data-i18n="footer_copy">© 2026 Sunlight Group Uzbekistan. Barcha huquqlar himoyalangan.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog" data-i18n="nav_catalog">Katalog</a>
+        <a href="#horeca" data-i18n="nav_horeca">HoReCa</a>
+        <a href="#how" data-i18n="nav_how">B2B</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cart-drawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-backdrop" data-close="cart-drawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 data-i18n="cart_title">Optom buyurtma savati</h3>
+        <button type="button" class="icon-close" data-close="cart-drawer">&times;</button>
+      </div>
+      <div id="cart-items" class="drawer-body"></div>
+      <form id="cart-form" class="drawer-foot">
+        <div class="cart-summary-row">
+          <span data-i18n="cart_total_boxes">Jami korobkalar:</span>
+          <strong id="cart-total-boxes">0</strong>
+        </div>
+        <div class="cart-summary-row">
+          <span data-i18n="cart_total_sum">Taxminiy summa:</span>
+          <strong id="cart-total-sum">0 so'm</strong>
+        </div>
+        <input id="cart-phone" type="tel" placeholder="+998 90 123-45-67" required />
+        <textarea id="cart-comment" rows="2" data-i18n-ph="cart_comment_ph" placeholder="Yetkazib berish vaqti yoki qo'shimcha izoh..."></textarea>
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="cart_submit">Zayavka yuborish (Call-center)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Partner Login Modal -->
+  <div id="login-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close="login-modal"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="login_title">B2B Hamkor kirishi</h3>
+        <button type="button" class="icon-close" data-close="login-modal">&times;</button>
+      </div>
+      <p class="modal-desc" data-i18n="login_desc">Sunlight Group dilleri tomonidan berilgan Hamkor Kodini kiriting.</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="partner-code-input" data-i18n="login_code_label">Hamkor Kodi (Partner ID)</label>
+          <input id="partner-code-input" type="text" placeholder="SLG-MAG-042" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="login_submit">Kirish</button>
+      </form>
+      <div class="demo-codes">
+        <div class="demo-title" data-i18n="login_demo_title">Sinab ko'rish uchun demo kodlar:</div>
+        <div class="demo-chips">
+          <button type="button" class="demo-chip" data-code="SLG-MAG-042">SLG-MAG-042 (Magazin)</button>
+          <button type="button" class="demo-chip" data-code="SLG-RES-108">SLG-RES-108 (Restoran)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request Dealer Modal -->
+  <div id="dealer-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close="dealer-modal"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="dealer_modal_title">Diller tashrifini chaqirish</h3>
+        <button type="button" class="icon-close" data-close="dealer-modal">&times;</button>
+      </div>
+      <p class="modal-desc" data-i18n="dealer_modal_desc">Ma'lumotlaringizni qoldiring. Sunlight Group dilleri o'zi borib saytni ulab beradi va har 1–2 oyda xabar olib turadi.</p>
+      <form id="dealer-form">
+        <div class="form-group">
+          <label for="dl-biz" data-i18n="f_business_name">Magazin yoki Restoran nomi</label>
+          <input id="dl-biz" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="dl-type" data-i18n="f_business_type">Faoliyat turi</label>
+          <select id="dl-type" class="select-input">
+            <option value="Magazin" data-i18n="f_type_store">Oziq-ovqat / Xo'jalik magazini</option>
+            <option value="Restoran/Kafe" data-i18n="f_type_rest">Restoran / Kafe / Oshxona</option>
+            <option value="Mehmonxona" data-i18n="f_type_hotel">Mehmonxona / Biznes markaz</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="dl-owner" data-i18n="f_owner_name">Mas'ul shaxs ismi</label>
+          <input id="dl-owner" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="dl-phone" data-i18n="f_phone">Telefon raqam</label>
+          <input id="dl-phone" type="tel" placeholder="+998 90 123-45-67" required />
+        </div>
+        <div class="form-group">
+          <label for="dl-addr" data-i18n="f_address">Manzil (Shahar, tuman, ko'cha)</label>
+          <input id="dl-addr" type="text" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="f_submit_dealer">Dillerni chaqirish</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
