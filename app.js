@@ -280,30 +280,57 @@ function renderCart() {
 
 document.getElementById("open-cart-btn").addEventListener("click", () => openModal("cart-drawer"));
 
-// --- Telegram Bot Integration ---
-async function sendToTelegram(messageHTML) {
-  if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.chatId) {
+// --- Telegram Bot Integration (via secure serverless proxy) ---
+let lastTelegramSendAt = 0;
+
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+async function sendToTelegram(messageHTML, file = null) {
+  const now = Date.now();
+  if (now - lastTelegramSendAt < 10000) {
+    showToast("Iltimos, 10 soniya kutib qayta yuboring.");
+    return false;
+  }
+
+  if (!TELEGRAM_CONFIG || !TELEGRAM_CONFIG.endpoint) {
     const saved = JSON.parse(localStorage.getItem("slg_demo_requests") || "[]");
-    saved.push({ time: new Date().toISOString(), message: messageHTML });
+    saved.push({ time: new Date().toISOString(), message: messageHTML, fileName: file ? file.name : null });
     localStorage.setItem("slg_demo_requests", JSON.stringify(saved));
     showToast(t("msg_sent_demo"));
     return true;
   }
 
   try {
-    const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+    const payload = { messageHTML };
+    if (file) {
+      payload.fileBase64 = await readFileAsDataURL(file);
+      payload.fileName = file.name;
+      payload.fileType = file.type;
+    }
+
+    const res = await fetch(TELEGRAM_CONFIG.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: TELEGRAM_CONFIG.chatId,
-        text: messageHTML,
-        parse_mode: "HTML"
-      })
+      body: JSON.stringify(payload)
     });
-    if (!res.ok) throw new Error("Telegram API error");
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error(data.error || "Telegram proxy error");
+
+    lastTelegramSendAt = Date.now();
     showToast(t("msg_sent_tg"));
     return true;
   } catch (err) {
+    const saved = JSON.parse(localStorage.getItem("slg_demo_requests") || "[]");
+    saved.push({ time: new Date().toISOString(), message: messageHTML, fileName: file ? file.name : null });
+    localStorage.setItem("slg_demo_requests", JSON.stringify(saved));
     showToast(t("msg_sent_demo"));
     return false;
   }
@@ -395,16 +422,22 @@ document.getElementById("horeca-form").addEventListener("submit", async (e) => {
   const phone = document.getElementById("hc-phone").value.trim();
   const packColor = document.querySelector("#pack-swatches .swatch.active")?.title || "White";
   const printColor = document.querySelector("#print-swatches .swatch.active")?.title || "Navy";
+  const logoFile = document.getElementById("hc-logo").files[0] || null;
 
   const msg = `🍽 <b>YANGI HORECA BRENDING ZAYAVKA</b>\n\n` +
     `🏨 Restoran/Kafe: <b>${restName}</b>\n` +
     `🔖 Qo'shimcha matn: ${slogan}\n` +
     `🎨 Qadoq / Bosma rangi: ${packColor} / ${printColor}\n` +
     `📦 Tiraj: <b>${qty}</b>\n` +
-    `📞 Tel: ${phone}`;
+    `📞 Tel: ${phone}` +
+    (logoFile ? `\n🖼 Logotip: ${logoFile.name}` : "");
 
-  await sendToTelegram(msg);
+  await sendToTelegram(msg, logoFile);
   e.target.reset();
+  mockupLogo.classList.add("hidden");
+  mockupLogo.removeAttribute("src");
+  mockupName.textContent = "Restaurant Name";
+  mockupSlogan.textContent = "";
 });
 
 // --- Dealer Connection Request ---
